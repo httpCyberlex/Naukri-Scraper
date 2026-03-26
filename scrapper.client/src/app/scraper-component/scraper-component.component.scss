@@ -1,0 +1,323 @@
+:root {
+  --blue: #1F4E79;
+  --green: #27AE60;
+  --red: #C0392B;
+  --border: #D0DCE8;
+  --bg: #F4F7FB;
+  --text: #1a1a1a;
+  --muted: #666;
+}
+
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ===== LAYOUT ===== */
+.scraper-layout {
+  width: 100%;
+}
+
+.body {
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(135deg, #1F4E79, #2E6DA4);
+  color: white;
+  padding: 20px 30px;
+
+  h1 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  p {
+    margin-top: 5px;
+    font-size: 13px;
+    opacity: 0.8;
+  }
+}
+
+/* ===== CARD ===== */
+.card {
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+
+  h3 {
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-size: 14px;
+  }
+}
+
+/* ===== GRID ===== */
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ===== FIELD BOX (for merged inputs) ===== */
+.field-box {
+  border: 1px solid #D0DCE8 !important;
+  border-radius: 8px;
+  padding: 12px;
+  background: #FAFCFF;
+}
+
+.field-box:hover {
+  border-color: var(--blue);
+}
+
+/* ===== LABEL ===== */
+.field-label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: block;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ===== INPUTS (GLOBAL FIX) ===== */
+/* FORCE ALL INPUT STYLES */
+input,
+select,
+textarea {
+  width: 100% !important;
+  padding: 10px 12px !important;
+  border: 1px solid #D0DCE8 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  outline: none !important;
+  font-size: 13px !important;
+  display: block;
+}
+.full-input {
+  width: 100%;
+}
+
+/* FOCUS EFFECT */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(31, 78, 121, 0.1);
+}
+
+/* NUMBER INPUT */
+input[type="number"] {
+  width: 80px;
+}
+
+/* CHECKBOX + RADIO */
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  margin-right: 6px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+/* ===== CHECKBOX GRID ===== */
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.checkbox-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ===== BUTTONS ===== */
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: white;
+}
+
+.btn-stop {
+  background: var(--red);
+  color: white;
+}
+
+.btn-excel {
+  background: var(--green);
+  color: white;
+}
+
+/* SMALL BUTTONS */
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.btn-blue {
+  background: #E6F1FB;
+  color: var(--blue);
+}
+
+.btn-red {
+  background: #FDECEA;
+  color: var(--red);
+}
+
+.btn-row {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+/* ===== SETTINGS ===== */
+.settings-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.settings-extras {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ===== STATUS ===== */
+.progress-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 40%;
+  background: var(--blue);
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+/* ===== LOG ===== */
+.log-box {
+  background: #0D1117;
+  color: #A8FF78;
+  padding: 10px;
+  height: 200px;
+  overflow-y: auto;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+/* ===== TABLE ===== */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: var(--blue);
+  color: white;
+}
+
+tr:nth-child(even) {
+  background: #EEF3FA;
+}
+
+/* ===== BUTTON CONTAINER ===== */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* ===== BUTTON BASE ===== */
+button {
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  min-width: 120px;
+}
+
+/* ===== PRIMARY BUTTON ===== */
+.btn-primary {
+  background: #1F4E79;
+  color: #fff;
+}
+
+/* ===== STOP BUTTON ===== */
+.btn-stop {
+  background: #C0392B;
+  color: #fff;
+}
+
+/* ===== EXCEL BUTTON ===== */
+.btn-excel {
+  background: #27AE60;
+  color: #fff;
+}
+
+/* ===== HOVER EFFECT ===== */
+button:hover {
+  opacity: 0.9;
+}
+
+/* ===== DISABLED STATE ===== */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

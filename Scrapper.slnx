@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="scrapper.client/scrapper.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Scrapper.Server/Scrapper.Server.csproj" />
+</Solution>
